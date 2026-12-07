@@ -141,7 +141,7 @@ private suspend fun postInnsending(
     }
 
     if (innsendingsRef != null && erRefTilknyttetPersonIdent) {
-        logger.error("$personIdent prøver å poste en innsending på $innsendingsRef, men disse hører ikke sammen")
+        logger.error("Innsending på {} er ikke tilknyttet innlogget bruker", innsendingsRef)
         return call.respond(
             HttpStatusCode.BadRequest,
             "Denne innsendingenId'en finnes ikke for denne personen"
