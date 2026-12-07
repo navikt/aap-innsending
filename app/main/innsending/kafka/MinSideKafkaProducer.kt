@@ -16,7 +16,7 @@ class MinSideKafkaProducer(config: KafkaConfig) : KafkaProducer, AutoCloseable {
                 logger.error("Klarte ikke enable mikrofrontend for bruker", err)
                 throw KafkaProducerException("Klarte ikke enable mikrofrontend for bruker")
             } else {
-                logger.debug("Enablet mikrofrontend for {}: {}", personident, metadata)
+                logger.debug("Enablet mikrofrontend: {}", metadata)
             }
         }.get() // Blocking call to ensure the message is sent
     }

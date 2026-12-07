@@ -42,7 +42,6 @@ class Redis private constructor(
         val updatedRows = client.expire(key.get(), expireSec)
         if (updatedRows == 0L) {
             logger.warn("Forventet å oppdatere TTL, men nøkkelen ble ikke oppdatert")
-            logger.warn("Forventet å oppdatere TTL, men nøkkelen[{}] ble ikke oppdatert", key)
         }
     }
 
